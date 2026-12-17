@@ -1,0 +1,61 @@
+{
+  "dataset": {
+    "name": "angelina",
+    "snapshot_fingerprint": "61a9083e37a684f1042fd40822b76cfaf5d63d888535e31f921486dc560200fb"
+  },
+  "models": [
+    {
+      "accuracy": 0.467945,
+      "brier": 0.752808,
+      "directory": "runs/train/angelina/baseline-mlp-2/model_package",
+      "ece": 0.176022,
+      "macro_f1": 0.334735,
+      "model": "mlp",
+      "package_mb": 4.557,
+      "params": 1193011,
+      "single_image_latency_ms": 0.161,
+      "temperature": 0.553326,
+      "weighted_f1": 0.459916,
+      "weights_bytes": 4774217,
+      "weights_mb": 4.553
+    },
+    {
+      "accuracy": 0.481633,
+      "brier": 0.809695,
+      "directory": "runs/train/angelina/baseline-small-cnn-2/model_package",
+      "ece": 0.313164,
+      "macro_f1": 0.343568,
+      "model": "small_cnn",
+      "package_mb": 0.958,
+      "params": 247763,
+      "single_image_latency_ms": 0.814,
+      "temperature": 0.453848,
+      "weighted_f1": 0.476649,
+      "weights_bytes": 1000725,
+      "weights_mb": 0.954
+    },
+    {
+      "accuracy": 0.800789,
+      "brier": 0.323251,
+      "directory": "runs/train/angelina/baseline-resnet18-2/model_package",
+      "ece": 0.124005,
+      "macro_f1": 0.762377,
+      "model": "resnet18",
+      "package_mb": 42.804,
+      "params": 11202675,
+      "single_image_latency_ms": 4.376,
+      "temperature": 0.591316,
+      "weighted_f1": 0.81209,
+      "weights_bytes": 44879499,
+      "weights_mb": 42.8
+    }
+  ],
+  "recommendation": {
+    "directory": "runs/train/angelina/baseline-resnet18-2/model_package",
+    "macro_f1": 0.762377,
+    "model": "resnet18",
+    "reason": "验证集宏 F1 最高",
+    "single_image_latency_ms": 4.376
+  },
+  "split": "test"
+}

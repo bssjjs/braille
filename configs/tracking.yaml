@@ -1,0 +1,10 @@
+mlflow:
+  enabled: true
+  tracking_uri: http://127.0.0.1:5000
+  experiment: braille
+  model_name_prefix: braille-
+  alias: challenger
+tensorboard: true
+csv: true
+# 训练开始时代码树不干净：warn 继续并打警告，refuse 直接拒绝训练
+git_dirty: warn

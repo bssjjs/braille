@@ -1,0 +1,98 @@
+name: angelina
+
+# 原始数据放在仓库内，配置里的路径都相对仓库根目录
+root: data/raw/angelina
+
+# 数据组织方式：每张原图旁有一个 CSV，每行是一个点字单元的归一化边界框和点型
+layout:
+  method: csv_boxes
+  splits:
+    train:
+      - books/train.txt
+      - handwritten/train.txt
+      - not_braille/train.txt
+    val:
+      - books/val.txt
+      - handwritten/val.txt
+    test:
+      - uploaded/test.txt
+
+# 类别表只在这里维护；label 即类名在列表中的下标。全数据集样本 >= 50 的 51 类保留，
+# 其余 11 个稀有类在标准表里标为 label=-1 并留在报告里。
+classes:
+  - dots_1
+  - dots_2
+  - dots_12
+  - dots_3
+  - dots_13
+  - dots_123
+  - dots_4
+  - dots_14
+  - dots_24
+  - dots_124
+  - dots_134
+  - dots_234
+  - dots_1234
+  - dots_15
+  - dots_25
+  - dots_125
+  - dots_135
+  - dots_235
+  - dots_1235
+  - dots_45
+  - dots_145
+  - dots_245
+  - dots_1245
+  - dots_345
+  - dots_1345
+  - dots_2345
+  - dots_12345
+  - dots_6
+  - dots_16
+  - dots_26
+  - dots_126
+  - dots_36
+  - dots_136
+  - dots_236
+  - dots_46
+  - dots_246
+  - dots_1246
+  - dots_1346
+  - dots_2346
+  - dots_12346
+  - dots_156
+  - dots_256
+  - dots_1256
+  - dots_356
+  - dots_1356
+  - dots_2356
+  - dots_456
+  - dots_2456
+  - dots_3456
+  - dots_23456
+  - dots_123456
+
+channels: 3
+
+# 划分口径：沿用数据集按原图给出的 train/val/test，避免同一页的多个单元跨集合
+split:
+  method: predefined
+  rename:
+    valid: val
+
+# 统计量只在训练集上算，缩小到统计规格对应的尺寸
+stats:
+  size: [48, 32]
+
+checks:
+  - name: readable
+  - name: class_known
+  - name: duplicate
+  - name: balance
+    params:
+      min_count: 50
+      max_min_ratio: 10
+  - name: split_coverage
+
+# 剔除清单：路径 -> 原因；prepare 会把被剔除的行记入 dropped.csv
+exclude: {}

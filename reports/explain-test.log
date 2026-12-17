@@ -1,0 +1,45 @@
+{
+  "output": "reports/explain/test/resnet18",
+  "n_samples": 12931,
+  "n_wrong": 2576,
+  "occlusion": {
+    "fraction": 0.25,
+    "samples": 16,
+    "mean_drop_high": 0.220229,
+    "mean_drop_random": 0.135416,
+    "high_bigger_ratio": 0.375,
+    "trusted": true
+  },
+  "top_confusions": [
+    {
+      "true_class": "dots_24",
+      "predicted_class": "dots_2",
+      "count": 159
+    },
+    {
+      "true_class": "dots_134",
+      "predicted_class": "dots_13",
+      "count": 123
+    },
+    {
+      "true_class": "dots_1234",
+      "predicted_class": "dots_123",
+      "count": 105
+    },
+    {
+      "true_class": "dots_1",
+      "predicted_class": "dots_256",
+      "count": 91
+    },
+    {
+      "true_class": "dots_135",
+      "predicted_class": "dots_13",
+      "count": 87
+    }
+  ],
+  "error_categories": {
+    "image_quality": 185,
+    "suspected_label_error": 4,
+    "other": 11
+  }
+}

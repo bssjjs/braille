@@ -1,0 +1,12 @@
+# 统一换行符：Windows 默认 CRLF，macOS/Linux 用 LF，各用各的换行符会污染 diff 并导致
+# 跨平台脚本执行异常。因此在仓库内部一律以 LF 存储；.bat/.cmd/.ps1 检出时保留 CRLF，
+# 避免 cmd.exe 与 Windows PowerShell 解析出错。
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pt binary
+*.onnx binary

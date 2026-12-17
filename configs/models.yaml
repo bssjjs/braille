@@ -1,0 +1,39 @@
+# 模型清单：启用开关、输入规格、结构参数和推荐超参都只写在这里。
+# 新模型 = 在 src/braille/models/zoo/ 新增一个文件并在本清单加一段。
+models:
+  mlp:
+    enabled: true
+    input_size: [48, 32]
+    channels: 3
+    normalization: dataset
+    params:
+      hidden: 256
+      dropout: 0.1
+    train:
+      lr: 0.001
+      batch_size: 256
+      epochs: 10
+
+  small_cnn:
+    enabled: true
+    input_size: [48, 32]
+    channels: 3
+    normalization: dataset
+    params:
+      width: 32
+    train:
+      lr: 0.001
+      batch_size: 256
+      epochs: 10
+
+  resnet18:
+    enabled: true
+    input_size: [96, 64]
+    channels: 3
+    normalization: dataset
+    params:
+      pretrained: true
+    train:
+      lr: 0.0003
+      batch_size: 128
+      epochs: 5

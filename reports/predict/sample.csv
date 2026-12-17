@@ -1,0 +1,2 @@
+path,predicted_class,class_index,confidence,abstained,true_class,error
+data/processed/angelina/images/test/uploaded/test2/0c62b07dc3ff44e4982cbb573f3b6d95.labeled/00000.png,dots_3456,48,0.998612,False,dots_3456,

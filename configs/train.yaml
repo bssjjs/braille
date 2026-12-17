@@ -1,0 +1,17 @@
+# 所有模型共享的训练设置；每个模型的学习率/批大小/轮数在 configs/models.yaml。
+seed: 42
+num_workers: 4
+device: auto
+optimizer: adamw
+weight_decay: 0.0001
+scheduler: cosine
+label_smoothing: 0.05
+augment: none
+early_stopping:
+  monitor: val_macro_f1
+  mode: max
+  patience: 3
+  min_delta: 0.001
+calibration:
+  error_cost: 5
+  referral_cost: 1

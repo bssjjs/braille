@@ -1,0 +1,8 @@
+对比报告写入 reports/compare/val
+{
+  "model": "resnet18",
+  "directory": "runs/train/angelina/baseline-resnet18-2/model_package",
+  "reason": "验证集宏 F1 最高",
+  "macro_f1": 0.997062,
+  "single_image_latency_ms": 17.694
+}

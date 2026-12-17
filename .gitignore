@@ -1,0 +1,45 @@
+# 虚拟环境：uv 在仓库根目录创建，每台机器各自重建，不入版本库
+/.venv/
+
+# Python 字节码缓存：解释器运行时自动生成，随 Python 版本变化，无需入库
+__pycache__/
+*.pyc
+*.pyo
+
+# 构建与打包产物：由源码重新产出，不入版本库
+/build/
+/dist/
+*.egg-info/
+
+# 测试与静态检查缓存：pytest、ruff 运行时自动生成
+.pytest_cache/
+.ruff_cache/
+
+# 编辑器与 IDE 配置：个人本机配置，因开发者而异
+.idea/
+.vscode/
+
+# 操作系统自动生成的文件：Finder / Explorer 产生的元数据
+.DS_Store
+Thumbs.db
+
+# 课堂演示脚本：放在 playground/ 便于随时重跑，但不进版本库
+/playground/
+
+# 数据与数据快照：原始数据太大，快照可由 prepare 命令重建
+/data/raw/
+/data/processed/
+
+# 训练运行、本地实验库与框架缓存：由命令重新生成
+/runs/
+/mlflow.db
+/mlruns/
+/mlartifacts/
+/pytest-of-*/
+/torchinductor_*/
+
+# 环境本地配置与密钥：因机器而异，不能入库
+.env
+
+# 本地 AI 协作说明：个人工作文件，不属于项目交付物
+/AGENTS.md
