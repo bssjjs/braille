@@ -66,11 +66,11 @@
 
 | 扩展 | 实现位置 | 产物/入口 |
 |---|---|---|
-| X13 记录接口与代码版本 | `tracking/base.py`、`csv.py`、`tensorboard.py`、`memory.py`、`common/git.py`、`runner.py` | 运行目录记录 Git commit/dirty/配置指纹/快照指纹；dirty 按配置 warn/refuse |
+| X13 记录接口与代码版本（未认领） | `tracking/base.py`、`csv.py`、`tensorboard.py`、`memory.py`、`common/git.py`、`runner.py` | 运行目录记录 Git commit/dirty/配置指纹/快照指纹；dirty 按配置 warn/refuse |
 | X14 MLflow | `tracking/mlflow.py`、`tracking/registry.py`、`cli.py` | MLflow experiment、参数/指标/工件、模型注册表与 alias；`evaluate/predict/explain` 支持别名 |
 | X15 评估体系扩展 | `evaluate/metrics.py`、`compare.py` | 每类 ROC/AP、宏/加权平均、bootstrap CI；同快照自动对比与推荐 |
 | X16 Grad-CAM 与可信度 | `explain.py` | 自动定位最后卷积层、热力图还原原图；遮挡高亮区 vs 随机区检验 |
-| X17 错误分析 | `explain.py` | 混淆类别对、低质量、疑似标错、背景捷径分类；改进前后指标见报告 |
+| X17 错误分析（未认领） | `explain.py` | 混淆类别对、低质量、疑似标错、背景捷径分类；未完成改进项，不报告改进前后指标 |
 | X18 校准与拒识 | `evaluate/calibration.py`、`model_io/package.py`、`inference.py` | 校准曲线、ECE、Brier、温度缩放、验证集代价最优拒识阈值；覆盖率-准确率曲线 |
 
 ## 边界说明

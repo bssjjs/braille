@@ -45,13 +45,27 @@ uv pip install --python .venv\Scripts\python.exe --index-url https://download.py
 
 不装 CUDA 也能跑通（`--device cpu`），只是训练慢。注意 `uv run` 默认会按 `uv.lock` 重新同步环境，把 CUDA 版 torch 换回 CPU 版；装好后请用 `.venv\Scripts\python.exe -m braille ...` 或 `uv run --no-sync braille ...` 运行 GPU 训练。本次实验的 GPU 训练即用前者完成。`resnet18` 的 ImageNet 预训练权重首次会下载到 torch 缓存；若本机缓存目录不可写，可先手动下载 `resnet18-f37072fd.pth` 到 `runs/torch_cache/hub/checkpoints/` 并设置 `TORCH_HOME` 指向 `runs/torch_cache`（加载/推理模型包不再下载权重，权重在 `model.pt` 里）。
 
-- 数据放在 `data/raw/angelina/`（不进 Git）。原始 1,018 个文件整体 SHA256：`7dbb19610738797e9afb8c2ec346676a217d93b6bf70a81c4e0e3014c129f45a`，核对方式见 [docs/design.md](docs/design.md)。
+- 数据获取（原始数据不进 Git）：从 [`IlyaOvodov/AngelinaDataset`](https://github.com/IlyaOvodov/AngelinaDataset) 下载仓库 ZIP 并解压到 `data/raw/angelina/`；或克隆后删除其中的 `.git/`：
+
+```powershell
+git clone https://github.com/IlyaOvodov/AngelinaDataset.git data/raw/angelina
+Remove-Item -Recurse -Force data/raw/angelina/.git
+```
+
+  目录应包含 `README.md`、`.gitignore`、`books/`、`handwritten/`、`not_braille/`、`uploaded/`、`pics/`、`src/`，共 1,018 个文件。校验整体 SHA256（按相对路径的 POSIX 字符串排序，每行 `<sha256>  <相对路径>`，UTF-8 + LF）：
+
+```powershell
+uv run python -c "import hashlib,pathlib; r=pathlib.Path('data/raw/angelina'); f=sorted(p.relative_to(r).as_posix() for p in r.rglob('*') if p.is_file()); print(hashlib.sha256(('\n'.join(hashlib.sha256((r/p).read_bytes()).hexdigest()+'  '+p for p in f)+'\n').encode()).hexdigest())"
+```
+
+  预期输出：`2568b47d22b507a22cea265cdd97be46dba818dc9bcc89006dc2e5107eb14779`。说明见 [docs/design.md](docs/design.md)。
 
 ## 快速开始
 
 ```powershell
 uv sync
-uv run braille prepare angelina
+# 数据未放在 data/raw/angelina/ 时，先按上方「环境」节下载并校验
+uv run braille prepare angelina  # 预期 data/processed/angelina/snapshot.yaml 中 85,263 行、指纹 61a9083e37a684f1042fd40822b76cfaf5d63d888535e31f921486dc560200fb
 uv run mlflow server --host 127.0.0.1 --port 5000 --backend-store-uri sqlite:///mlflow.db  # 另开终端；不想用可把 configs/tracking.yaml 的 mlflow.enabled 改为 false
 
 uv run braille train angelina mlp --run-name my-mlp --device auto
@@ -114,5 +128,5 @@ reports/                   本次交付的评估/对比/解释/推理样例
 - 模型包强制核对快照指纹、数据集名和类别表；评估、对比、推理都只读模型包，不依赖训练入口。
 - `dots_*` 只表示点型位置，尚未映射到盲文字符；不做整页检测、转写、在线服务。
 - 数据与模型权重不进 Git（`.gitignore` 已排除 `data/`、`runs/`、`mlruns/`、`mlartifacts/` 等）。
-- 复用声明：没有复制老师项目代码；沿用其分层与命名约定（`data/`、`models/`、`tracking/`、配置 + 注册表、`runs/` 与模型包结构）；第三方库见 `pyproject.toml`（PyTorch、torchvision、MLflow、pandas、scikit-learn 等）。老师提供的任务书口径已落实为模块 M1–M9 与扩展 X13–X18，证据清单见 [docs/self-assessment.md](docs/self-assessment.md)。
-- 组内分工表已填入成员姓名、学号与模块分工（见 [docs/team.md](docs/team.md)）；各成员的有效提交和 PR 评审记录仍待补齐，仓库已在本地 Git 提交，尚未推送 GitHub。
+- 复用声明：没有复制老师项目代码；沿用其分层与命名约定（`data/`、`models/`、`tracking/`、配置 + 注册表、`runs/` 与模型包结构）；第三方库见 `pyproject.toml`（PyTorch、torchvision、MLflow、pandas、scikit-learn 等）。老师提供的任务书口径已落实为模块 M1–M9 与扩展 X14–X16、X18，证据清单见 [docs/self-assessment.md](docs/self-assessment.md)。X13 第一档代码已保留但未认领（`MemoryRecorder` 没有直接测试，历史训练 run 的 Git 提交为 `unknown`）；X17 只做了错误分析，未完成“改进 + 前后指标”，也不认领。
+- 组内分工表已填入成员姓名、学号与模块分工（见 [docs/team.md](docs/team.md)）；仓库已推送 https://github.com/bssjjs/braille ，当前 `main` 与远程同步；成员各自的独立功能提交、PR 评审和里程碑 tag 仍待补齐。
